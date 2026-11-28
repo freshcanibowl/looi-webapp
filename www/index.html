@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#165c46">
+<title>$Looi · Care &amp; Rewards</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+:root{--green:#165c46;--mid:#52665e;--bg:#f2f6f3;--card:#fff;--amber:#b45309;--red:#b91c1c}
+*{box-sizing:border-box}
+body{font:18px system-ui;background:var(--bg);color:#163d31;margin:0}
+main{max-width:640px;margin:auto;padding:16px;padding-bottom:32px}
+header{background:var(--green);color:#fff;padding:16px;border-radius:0 0 20px 20px;margin-bottom:12px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+section{background:var(--card);padding:18px;border-radius:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{margin:0 0 10px;font-size:17px}
+input,button,textarea{font:inherit;padding:12px;border:1px solid #8ba99b;border-radius:10px;margin:6px 0;max-width:100%;width:100%}
+button{background:var(--green);color:#fff;cursor:pointer;border:none;font-weight:600;min-height:48px}
+button.ghost{background:#e6efe9;color:var(--green)}
+button.danger{background:var(--red)}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.balance{display:flex;gap:10px;flex-wrap:wrap}
+.balance .cell{flex:1;min-width:120px;background:#eef6f1;border-radius:12px;padding:12px;text-align:center}
+.cell .num{font-size:26px;font-weight:700}
+.cell .lbl{font-size:12px;color:var(--mid)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;margin:2px}
+.tag.ok{background:#dcfce7;color:#166534}.tag.hold{background:#fef3c7;color:var(--amber)}.tag.bad{background:#fee2e2;color:var(--red)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6faf7;padding:10px;border-radius:10px;font-size:13px;max-height:280px;overflow:auto}
+small{color:var(--mid)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill-row button{min-width:0;flex:none;padding:8px 12px;font-size:14px;min-height:40px}
+.badge{background:var(--amber);color:#fff;border-radius:999px;padding:2px 8px;font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>💚 $Looi · Care &amp; Rewards</h1>
+  <p>PAIR × AI Missy · Build 04.0 · Synthetic only — care access never requires purchase or points.</p>
+</header>
+
+<section id="sec-login">
+  <h2>Sign in <span class="badge" id="offline-badge" hidden>offline</span></h2>
+  <label>Account<input id="uid" autocomplete="username" value="member-a"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="see api/demo-credentials.json"></label>
+  <div class="row"><button id="login">Sign in</button><button id="logout" class="ghost">Sign out</button></div>
+  <p id="identity" role="status"></p>
+  <small>Role logins seeded: member-a · so (sponsor owner) · sc (checker) · sa (auditor) · pc (PAIR checker) · vc (provider checker)</small>
+</section>
+
+<section id="sec-benefits" hidden>
+  <h2>My benefits</h2>
+  <div class="balance" id="balances"></div>
+  <div id="protection"></div>
+  <div class="pill-row">
+    <button id="view">Refresh</button>
+    <button id="act-reserve" class="ghost">Reserve transport</button>
+    <button id="act-impact" class="ghost">Impact report</button>
+  </div>
+</section>
+
+<section id="sec-lab">
+  <h2>API lab <small>(all <code>social_*</code> actions)</small></h2>
+  <label>Action<input id="action" value="social_member_view"></label>
+  <label>Request JSON<textarea id="payload" rows="4">{"synthetic":true}</textarea></label>
+  <button id="send">Execute</button>
+  <pre id="result" aria-live="polite">Ready.</pre>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Four ledger architecture — candidate, not implemented
+1. Commercial voucher: issue, release, reserve, redeem, expire, reverse; integer sen; separate Local/Alliance lots, merchant scope.
+2. Rewards: points earn/reserve/redeem/reverse; integer points, no monetary conversion; catalogue inventory and cost cap.
+3. Sponsored benefits: sponsor_id, programme_id, eligibility decision reference, service quantity or cost ceiling, reserve, fulfil, cancel; no marketing cross-subsidy.
+4. Settlement/liability: obligation, payable, dispute, external payment reference, reconciliation; integer MYR sen; no spendable user account.
+
+Common event: event_id UUID, tenant_id, domain, aggregate_id, source_id, idempotency_key, payload_hash, actor_id, role, policy_version, synthetic flag, occurred_at UTC, recorded_at UTC, reversal_of, correlation_id. UNIQUE(tenant_id,domain,idempotency_key); same key different hash => conflict. Append-only events, separate projections; outbox inserted atomically. Hash chain is tamper-evident only; independent signed checkpoints and key rotation later.
+
+Invariants per lot: issued = locked + available + reserved + redeemed + expired + reversed; all nonnegative. Budget: authorized >= outstanding + committed fulfilment + paid cost (no double-count of payable and payment); separately track face value and actual cost. Expiry release only after lawful terms and reconciliation, not assumed income. Transaction: lock budget and lot, verify actor/tenant/policy, check idempotency, append event+projection+outbox, commit. SQLite BEGIN IMMEDIATE for synthetic MVP; PostgreSQL row locks/RLS later, not tested. Fail closed. Tests: duplicate issue, double redeem, concurrent reservation, rollback, expired token, cross-tenant access, refund after redemption, sponsor leakage, integer overflow, points/sen mix, wrong provider, event replay, crash recovery.

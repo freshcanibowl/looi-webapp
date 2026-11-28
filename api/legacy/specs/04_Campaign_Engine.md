@@ -1,0 +1,8 @@
+# Merchant campaign engine specification
+Campaign version immutable after first issue. Fields: campaign_id, issuer_id, store_id, start/end UTC, timezone Asia/Kuala_Lumpur, eligible SKUs, net_paid_basis, rate_bps, local_split_bps, daily schedule, expiry, maximum order/member/campaign face value, cost_owner, approval_id, terms_hash, synthetic=true.
+
+Proposal: 5% default (not 20%), one store, 100% Local, 7-day deterministic release from next local calendar day; no check-in or repeat purchase required to unlock; automatic release and accessible paper code; disclose expiry and redemption conditions upfront. No chance mechanic. No purchase required for Care. Exclude refunded value, fees and already-discounted amounts from reward basis; use actual eligible cash-paid amount, no recursive rewards on vouchers. Cap by remaining committed budget; reject or disclose reduced offer before sale, never silently reduce after purchase.
+
+Example 10000 sen x 1000 bps = 1000 sen; 70/30 split = 700/300. Daily floor division plus remainder allocated to earliest days; calculate each bucket independently, sum exact. Integer arithmetic; floor rate, record rounding rule. Seven-day local slices 100 sen each; alliance 43,43,43,43,43,43,42. Alliance stays disabled in initial pilot. Offer disclosed before checkout, event signed after paid order confirmation.
+
+State: DRAFT -> APPROVED -> ACTIVE -> PAUSED -> CLOSED; close blocks new issue, preserves existing obligations. Maker/checker separation; approval limits, terms version pinning, audit events. Test caps, replay, clock boundaries, race conditions, no budget escalation by client, expired campaigns, refund and offline retries.

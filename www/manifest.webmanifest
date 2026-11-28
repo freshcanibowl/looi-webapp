@@ -1,0 +1,13 @@
+{
+  "name": "$Looi Care & Rewards",
+  "short_name": "$Looi",
+  "description": "PAIR x AI Missy synthetic care & rewards - Build 04.0. No real funds, no patient data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f6f3",
+  "theme_color": "#165c46",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

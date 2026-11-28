@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.sqlite3
+demo-credentials.json
+server.log
+android/
+node_modules/
