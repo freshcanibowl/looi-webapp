@@ -55,6 +55,16 @@ npx cap sync
 npx cap open android    # build/run from Android Studio
 ```
 
+Or build directly (JDK from Android Studio, SDK at `%LOCALAPPDATA%\Android\Sdk`):
+
+```bash
+cd android
+./gradlew assembleDebug   # → app/build/outputs/apk/debug/app-debug.apk
+```
+
+A prebuilt debug APK (`looi-care-debug.apk`) is included at the repo root —
+sideload onto a device/emulator (Settings → allow unknown sources → install).
+
 `capacitor.config.json` points the WebView at your dev server
 (`http://10.0.2.2:8000` = host machine's port 8000 from the emulator).
 For production, host the API on a TLS endpoint and set `server.url` to it.
