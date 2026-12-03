@@ -5,3 +5,4 @@ demo-credentials.json
 server.log
 android/
 node_modules/
+gradle-build.log
