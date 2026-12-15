@@ -13,6 +13,9 @@ async function req(path, data) {
   return j;
 }
 function show(v) { el('result').textContent = typeof v === 'string' ? v : JSON.stringify(v, null, 2); }
+function busy(on) {
+  el('result').textContent = on ? 'Working…' : el('result').textContent;
+}
 
 function money(m) { return 'RM ' + (m / 100).toFixed(2); }
 
@@ -75,6 +78,7 @@ el('act-impact').onclick = async () => {
   catch (e) { show(e.message); }
 };
 el('send').onclick = async () => {
+  busy(true);
   try {
     show(await req('/api/' + encodeURIComponent(el('action').value.trim()), JSON.parse(el('payload').value)));
   } catch (e) { show(e.message); }

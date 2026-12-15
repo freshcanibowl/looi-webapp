@@ -103,6 +103,10 @@ def manifest():
 def sw():
     return FileResponse(WWW / 'sw.js', media_type='application/javascript')
 
+@app.get('/app.js')
+def appjs():
+    return FileResponse(WWW / 'app.js', media_type='application/javascript')
+
 @app.post('/login')
 def login(p: dict):
     try:
@@ -122,6 +126,7 @@ def action(action: str, req: Request, p: dict):
         raise HTTPException(400, 'invalid or denied')
 
 app.mount('/icons', StaticFiles(directory=WWW / 'icons'), name='icons')
+app.mount('/static', StaticFiles(directory=WWW), name='static')
 
 if __name__ == '__main__':
     import uvicorn

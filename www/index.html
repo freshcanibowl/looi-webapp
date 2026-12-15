@@ -20,9 +20,15 @@ section{background:var(--card);padding:18px;border-radius:16px;margin:14px 0;box
 h2{margin:0 0 10px;font-size:17px}
 input,button,textarea{font:inherit;padding:12px;border:1px solid #8ba99b;border-radius:10px;margin:6px 0;max-width:100%;width:100%}
 button{background:var(--green);color:#fff;cursor:pointer;border:none;font-weight:600;min-height:48px}
+button:hover{filter:brightness(1.1)}
 button.ghost{background:#e6efe9;color:var(--green)}
 button.danger{background:var(--red)}
 button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #0e7a5c;outline-offset:2px}
+input,button,textarea{transition:transform .1s ease,filter .15s ease}
+@media (prefers-reduced-motion: reduce){input,button,textarea{transition:none}}
+html{overscroll-behavior-y:contain}
+main{min-height:calc(100vh - env(safe-area-inset-top,0px))}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .balance{display:flex;gap:10px;flex-wrap:wrap}
 .balance .cell{flex:1;min-width:120px;background:#eef6f1;border-radius:12px;padding:12px;text-align:center}
@@ -39,16 +45,16 @@ small{color:var(--mid)}
 </style>
 </head>
 <body>
-<main>
+<main lang="en">
 <header>
   <h1>💚 $Looi · Care &amp; Rewards</h1>
   <p>PAIR × AI Missy · Build 04.0 · Synthetic only — care access never requires purchase or points.</p>
 </header>
 
 <section id="sec-login">
-  <h2>Sign in <span class="badge" id="offline-badge" hidden>offline</span></h2>
+  <h2>Sign in <span class="badge" id="offline-badge" hidden aria-live="polite">offline</span></h2>
   <label>Account<input id="uid" autocomplete="username" value="member-a"></label>
-  <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="see api/demo-credentials.json"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="demo-xxxxxxxxxxxx (api/demo-credentials.json)" spellcheck="false"></label>
   <div class="row"><button id="login">Sign in</button><button id="logout" class="ghost">Sign out</button></div>
   <p id="identity" role="status"></p>
   <small>Role logins seeded: member-a · so (sponsor owner) · sc (checker) · sa (auditor) · pc (PAIR checker) · vc (provider checker)</small>
@@ -67,8 +73,8 @@ small{color:var(--mid)}
 
 <section id="sec-lab">
   <h2>API lab <small>(all <code>social_*</code> actions)</small></h2>
-  <label>Action<input id="action" value="social_member_view"></label>
-  <label>Request JSON<textarea id="payload" rows="4">{"synthetic":true}</textarea></label>
+  <label>Action<input id="action" value="social_member_view" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+  <label>Request JSON<textarea id="payload" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">{"synthetic":true}</textarea></label>
   <button id="send">Execute</button>
   <pre id="result" aria-live="polite">Ready.</pre>
 </section>
